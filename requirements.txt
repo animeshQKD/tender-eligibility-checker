@@ -1,0 +1,10 @@
+# The app (grows with each phase; deploy_space.py will write the Space's pinned copy)
+pymupdf>=1.26             # reads the PDFs; AGPL-3.0, hence this project's license (DECISIONS.md, D8)
+numpy                     # ocr.py: the page image (PyMuPDF 2.2 brings it too)
+pillow                    # ocr.py: turning a tilted scan level
+openpyxl                  # the Excel files: the held-out answers now, the compliance matrix later (MIT)
+langchain-core>=1.6       # the model chain (llm.py, from project 4)
+langchain-openai>=1.0     # the Hugging Face router (OpenAI-compatible)
+langchain-groq>=1.1
+python-dotenv             # .env
+gradio>=5,<6              # the app (Phase 5); Apache-2.0

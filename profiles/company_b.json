@@ -1,0 +1,100 @@
+{
+ "company": {
+  "Name": "Invented Company B Private Limited",
+  "Constitution": "Private Limited",
+  "Incorporation date": "2024-08-01",
+  "MSE category": "Micro",
+  "MSE valid until": "",
+  "Startup recognised (DPIIT)": "Yes",
+  "Startup recognition date": "2024-11-20",
+  "Office states": "Tamil Nadu, Delhi",
+  "Staff count": 35
+ },
+ "declarations": {
+  "Blacklisted, banned or debarred": "No",
+  "Insolvency, liquidation or receivership": "No",
+  "Criminal case pending": "No",
+  "From a country sharing a land border with India": "No"
+ },
+ "Turnover": [
+  {
+   "Financial year": "2024-25",
+   "Turnover (rupees)": 3800000,
+   "Net worth (rupees)": 900000
+  },
+  {
+   "Financial year": "2025-26",
+   "Turnover (rupees)": 6000000,
+   "Net worth (rupees)": 1650000
+  }
+ ],
+ "Projects": [
+  {
+   "Client": "A central autonomous college, Chennai",
+   "Client type": "Autonomous Body",
+   "Description": "housekeeping, 12 posts",
+   "Value (rupees)": 1200000,
+   "Start date": "2025-01-01",
+   "Completion date": "2025-12-31",
+   "Status": "Completed",
+   "Completion certificate": "Yes"
+  },
+  {
+   "Client": "A state government office, Chennai",
+   "Client type": "State Government",
+   "Description": "security guards, 10 posts",
+   "Value (rupees)": 1800000,
+   "Start date": "2025-06-01",
+   "Completion date": "",
+   "Status": "Ongoing",
+   "Completion certificate": "No"
+  }
+ ],
+ "Certificates": [
+  {
+   "Name": "PAN",
+   "State": "",
+   "Valid until": ""
+  },
+  {
+   "Name": "GST registration",
+   "State": "",
+   "Valid until": ""
+  },
+  {
+   "Name": "EPF registration",
+   "State": "",
+   "Valid until": ""
+  },
+  {
+   "Name": "ESI registration",
+   "State": "",
+   "Valid until": ""
+  },
+  {
+   "Name": "Certificate of incorporation",
+   "State": "",
+   "Valid until": ""
+  },
+  {
+   "Name": "Udyam registration (Micro)",
+   "State": "",
+   "Valid until": ""
+  },
+  {
+   "Name": "DPIIT startup recognition",
+   "State": "",
+   "Valid until": ""
+  },
+  {
+   "Name": "PSARA licence",
+   "State": "Tamil Nadu",
+   "Valid until": "2029-12-31"
+  },
+  {
+   "Name": "Labour licence (Contract Labour Act)",
+   "State": "Tamil Nadu",
+   "Valid until": "2027-03-31"
+  }
+ ]
+}

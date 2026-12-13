@@ -1,0 +1,155 @@
+{
+ "company": {
+  "Name": "Invented Company C (a partnership firm)",
+  "Constitution": "Partnership",
+  "Incorporation date": "2021-05-10",
+  "MSE category": "None",
+  "MSE valid until": "",
+  "Startup recognised (DPIIT)": "No",
+  "Startup recognition date": "",
+  "Office states": "Kerala, Karnataka",
+  "Staff count": 70
+ },
+ "declarations": {
+  "Blacklisted, banned or debarred": "No",
+  "Insolvency, liquidation or receivership": "No",
+  "Criminal case pending": "No",
+  "From a country sharing a land border with India": "No"
+ },
+ "Turnover": [
+  {
+   "Financial year": "2021-22",
+   "Turnover (rupees)": 2100000,
+   "Net worth (rupees)": 250000
+  },
+  {
+   "Financial year": "2022-23",
+   "Turnover (rupees)": 3900000,
+   "Net worth (rupees)": 410000
+  },
+  {
+   "Financial year": "2023-24",
+   "Turnover (rupees)": 4800000,
+   "Net worth (rupees)": 300000
+  },
+  {
+   "Financial year": "2024-25",
+   "Turnover (rupees)": 4950000,
+   "Net worth (rupees)": -120000
+  },
+  {
+   "Financial year": "2025-26",
+   "Turnover (rupees)": 5100000,
+   "Net worth (rupees)": 150000
+  }
+ ],
+ "Projects": [
+  {
+   "Client": "A central government office, Kochi",
+   "Client type": "Central Government",
+   "Description": "housekeeping, 14 posts",
+   "Value (rupees)": 1600000,
+   "Start date": "2021-06-15",
+   "Completion date": "2022-06-14",
+   "Status": "Completed",
+   "Completion certificate": "Yes"
+  },
+  {
+   "Client": "A shipping PSU, Kochi",
+   "Client type": "PSU",
+   "Description": "security guards, 12 posts",
+   "Value (rupees)": 1550000,
+   "Start date": "2022-07-01",
+   "Completion date": "2023-03-25",
+   "Status": "Completed",
+   "Completion certificate": "Yes"
+  },
+  {
+   "Client": "A state public works office, Bengaluru",
+   "Client type": "State Government",
+   "Description": "manpower outsourcing, 8 posts",
+   "Value (rupees)": 1520000,
+   "Start date": "2023-04-10",
+   "Completion date": "2024-04-09",
+   "Status": "Completed",
+   "Completion certificate": "Yes"
+  },
+  {
+   "Client": "A central autonomous institute, Kozhikode",
+   "Client type": "Autonomous Body",
+   "Description": "housekeeping, 10 posts",
+   "Value (rupees)": 1500000,
+   "Start date": "2024-05-01",
+   "Completion date": "2025-04-30",
+   "Status": "Completed",
+   "Completion certificate": "Yes"
+  },
+  {
+   "Client": "A central government office, Mangaluru",
+   "Client type": "Central Government",
+   "Description": "security guards, 9 posts",
+   "Value (rupees)": 1490000,
+   "Start date": "2025-05-01",
+   "Completion date": "2026-04-30",
+   "Status": "Completed",
+   "Completion certificate": "Yes"
+  },
+  {
+   "Client": "A private hospital, Kochi",
+   "Client type": "Private",
+   "Description": "office cleaning, 6 posts",
+   "Value (rupees)": 900000,
+   "Start date": "2026-05-01",
+   "Completion date": "",
+   "Status": "Ongoing",
+   "Completion certificate": "No"
+  }
+ ],
+ "Certificates": [
+  {
+   "Name": "PAN",
+   "State": "",
+   "Valid until": ""
+  },
+  {
+   "Name": "GST registration",
+   "State": "",
+   "Valid until": ""
+  },
+  {
+   "Name": "EPF registration",
+   "State": "",
+   "Valid until": ""
+  },
+  {
+   "Name": "ESI registration",
+   "State": "",
+   "Valid until": ""
+  },
+  {
+   "Name": "Partnership deed, registered",
+   "State": "",
+   "Valid until": ""
+  },
+  {
+   "Name": "PSARA licence",
+   "State": "Tamil Nadu",
+   "Valid until": "2026-10-31"
+  },
+  {
+   "Name": "PSARA licence",
+   "State": "Kerala",
+   "Valid until": "2028-02-28"
+  },
+  {
+   "Name": "Labour licence (Contract Labour Act)",
+   "State": "Kerala",
+   "Valid until": "2027-06-30"
+  },
+  {
+   "Name": "ISO 9001:2015",
+   "State": "",
+   "Valid until": "2026-11-30"
+  }
+ ]
+}

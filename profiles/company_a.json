@@ -1,0 +1,185 @@
+{
+ "company": {
+  "Name": "Invented Company A Private Limited",
+  "Constitution": "Private Limited",
+  "Incorporation date": "2009-04-15",
+  "MSE category": "Medium",
+  "MSE valid until": "",
+  "Startup recognised (DPIIT)": "No",
+  "Startup recognition date": "",
+  "Office states": "Delhi, Tamil Nadu, Kerala, Karnataka, Maharashtra, Madhya Pradesh, Chhattisgarh, West Bengal, Uttar Pradesh, Telangana, Gujarat, Odisha",
+  "Staff count": 850
+ },
+ "declarations": {
+  "Blacklisted, banned or debarred": "No",
+  "Insolvency, liquidation or receivership": "No",
+  "Criminal case pending": "No",
+  "From a country sharing a land border with India": "No"
+ },
+ "Turnover": [
+  {
+   "Financial year": "2020-21",
+   "Turnover (rupees)": 168500000,
+   "Net worth (rupees)": 41000000
+  },
+  {
+   "Financial year": "2021-22",
+   "Turnover (rupees)": 181200000,
+   "Net worth (rupees)": 45500000
+  },
+  {
+   "Financial year": "2022-23",
+   "Turnover (rupees)": 195400000,
+   "Net worth (rupees)": 50200000
+  },
+  {
+   "Financial year": "2023-24",
+   "Turnover (rupees)": 212800000,
+   "Net worth (rupees)": 55900000
+  },
+  {
+   "Financial year": "2024-25",
+   "Turnover (rupees)": 228300000,
+   "Net worth (rupees)": 61800000
+  },
+  {
+   "Financial year": "2025-26",
+   "Turnover (rupees)": 241700000,
+   "Net worth (rupees)": 68300000
+  }
+ ],
+ "Projects": [
+  {
+   "Client": "A central ministry, New Delhi",
+   "Client type": "Central Government",
+   "Description": "housekeeping and facility management, 120 posts",
+   "Value (rupees)": 24000000,
+   "Start date": "2022-04-01",
+   "Completion date": "2025-03-31",
+   "Status": "Completed",
+   "Completion certificate": "Yes"
+  },
+  {
+   "Client": "A power-sector PSU, Chhattisgarh",
+   "Client type": "PSU",
+   "Description": "security guards under a PSARA licence, 85 posts",
+   "Value (rupees)": 18500000,
+   "Start date": "2023-07-01",
+   "Completion date": "2025-06-30",
+   "Status": "Completed",
+   "Completion certificate": "Yes"
+  },
+  {
+   "Client": "A central research institute, Bengaluru",
+   "Client type": "Autonomous Body",
+   "Description": "manpower outsourcing: data entry operators and office assistants, 60 posts",
+   "Value (rupees)": 14200000,
+   "Start date": "2023-10-01",
+   "Completion date": "2025-09-30",
+   "Status": "Completed",
+   "Completion certificate": "Yes"
+  },
+  {
+   "Client": "A state health department, Thiruvananthapuram",
+   "Client type": "State Government",
+   "Description": "IT facility management: a network of 2,000 nodes, help desk and maintenance",
+   "Value (rupees)": 32000000,
+   "Start date": "2021-01-01",
+   "Completion date": "2023-12-31",
+   "Status": "Completed",
+   "Completion certificate": "Yes"
+  },
+  {
+   "Client": "A central government office, Chennai",
+   "Client type": "Central Government",
+   "Description": "security and housekeeping, 30 posts",
+   "Value (rupees)": 9600000,
+   "Start date": "2024-04-01",
+   "Completion date": "2026-03-31",
+   "Status": "Completed",
+   "Completion certificate": "Yes"
+  },
+  {
+   "Client": "A port trust, Kolkata",
+   "Client type": "PSU",
+   "Description": "manpower: sweepers and washermen, 40 posts",
+   "Value (rupees)": 7800000,
+   "Start date": "2025-04-01",
+   "Completion date": "",
+   "Status": "Ongoing",
+   "Completion certificate": "No"
+  },
+  {
+   "Client": "A private office campus, Pune",
+   "Client type": "Private",
+   "Description": "facility management of an office campus",
+   "Value (rupees)": 11000000,
+   "Start date": "2019-08-01",
+   "Completion date": "2022-07-31",
+   "Status": "Completed",
+   "Completion certificate": "Yes"
+  }
+ ],
+ "Certificates": [
+  {
+   "Name": "PAN",
+   "State": "",
+   "Valid until": ""
+  },
+  {
+   "Name": "GST registration",
+   "State": "",
+   "Valid until": ""
+  },
+  {
+   "Name": "EPF registration",
+   "State": "",
+   "Valid until": ""
+  },
+  {
+   "Name": "ESI registration",
+   "State": "",
+   "Valid until": ""
+  },
+  {
+   "Name": "Certificate of incorporation",
+   "State": "",
+   "Valid until": ""
+  },
+  {
+   "Name": "Labour licence (Contract Labour Act)",
+   "State": "Delhi",
+   "Valid until": "2027-12-31"
+  },
+  {
+   "Name": "Labour licence (Contract Labour Act)",
+   "State": "Tamil Nadu",
+   "Valid until": "2027-09-30"
+  },
+  {
+   "Name": "PSARA licence",
+   "State": "Tamil Nadu",
+   "Valid until": "2029-03-31"
+  },
+  {
+   "Name": "PSARA licence",
+   "State": "Delhi",
+   "Valid until": "2028-06-30"
+  },
+  {
+   "Name": "PSARA licence",
+   "State": "Kerala",
+   "Valid until": "2028-01-31"
+  },
+  {
+   "Name": "ISO 9001:2015",
+   "State": "",
+   "Valid until": "2027-08-14"
+  },
+  {
+   "Name": "Shop and establishment registration",
+   "State": "Madhya Pradesh",
+   "Valid until": ""
+  }
+ ]
+}

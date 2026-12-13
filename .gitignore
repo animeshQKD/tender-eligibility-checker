@@ -1,0 +1,35 @@
+# secrets
+.env
+# users' documents and anything derived from them: never committed
+data/
+uploads/
+logs/
+results/
+# real tender documents and everything written from them (the held-out answers too): only on the laptop,
+# never published (DECISIONS.md, D10)
+documents/
+# no PDF anywhere: the tests make their own synthetic ones, and a tender kept elsewhere in the folder
+# must never be committed by "git add ."
+*.pdf
+# screenshots and pictures of the app or of a document
+*.png
+*.jpg
+*.jpeg
+# Excel files the app writes (a real company's matrix must never be committed); the profile template
+# and the invented sample profiles get their own ! lines when they are made
+*.xlsx
+# Tesseract's language file for OCR, fetched by script (python fetch_ocr_data.py)
+tessdata/
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+fastembed_cache/
+demo_output.txt
+tests.txt
+# terminal output and logs of local runs: they hold passages of the tenders, profiles and the answers
+# written for measuring
+*.txt
+!requirements.txt
+!requirements-dev.txt
