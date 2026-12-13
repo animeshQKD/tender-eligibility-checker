@@ -816,3 +816,9 @@ downloads.
 * 2026-12-13: before the first commit, `git add --dry-run .` listed 79 files, the same set as the project here:
   no PDF, workbook, .env, documents/ or tessdata; a scan of all 79 found no key, e-mail address, phone number
   or personal name (but the author's). README.md said 471 tests; zip58 had made them 472: corrected.
+* 2026-12-13: PUBLISHED. Pushed the measured version from Animesh's computer to github.com/animeshQKD/
+  tender-eligibility-checker (commit 8cf9bcc, 79 files), filled in its About box (description, the Space as
+  website, 9 topics) and made it public; redeployed the Space with the GitHub link on its card (no change to
+  the app's files but the card) and made it public. Both open in a browser that is not logged in. The Hub
+  offers Gradio 6.33.0: not taken, since the Space runs the Gradio (5.50.0) that the tests and the browser
+  checks used.
