@@ -119,3 +119,68 @@ def test_without_ocr_the_notes_say_so(tmp_path, fake_check):
     notes = app.run(_copy(tmp_path, "bid.pdf"), None, "", list(app.INVENTED)[0], None, False)[3]
     assert "Scanned pages (pictures of text) were not read: OCR is not set up here." in notes
     assert fake_check["ocr"] is False
+
+
+def _data_url(path):
+    import base64
+    return "data:application/pdf;base64," + base64.b64encode(open(path, "rb").read()).decode()
+
+
+def test_the_mcp_tool_answers_in_json_and_keeps_nothing(tmp_path, fake_check, monkeypatch):
+    import json
+    monkeypatch.setattr(app.tempfile, "tempdir", str(tmp_path))      # every mkdtemp of the call goes here
+    bid = _copy(tmp_path, "bid.pdf")
+    out = json.loads(app.check_bid(_data_url(bid), _data_url(bid), "", "B", "", False))
+    assert out["summary"].startswith("Bid")
+    assert out["rows"] and set(out["rows"][0]) == set(app.SHOWN)
+    assert "Your uploaded files have been deleted; upload them again for another check." in out["notes"]
+    assert fake_check["company"] == "Invented Company B Private Limited" and len(fake_check["docs"]) == 1
+    assert not [p for p in tmp_path.iterdir() if p.name.startswith(("mcp-", "matrix-"))]   # nothing kept
+
+
+def test_the_mcp_tool_refuses_what_it_cannot_use(tmp_path, fake_check):
+    import json
+    bid = _data_url(_copy(tmp_path, "bid.pdf"))
+    assert json.loads(app.check_bid(bid, "", "", "D", "", False))["summary"] == \
+        'company must be "A", "B", "C" or "own".'
+    out = json.loads(app.check_bid("C:/a/local/file.pdf", "", "", "A", "", False))["summary"]
+    assert out.startswith("A document could not be fetched (ValueError: give each document as an https:// link")
+    out = json.loads(app.check_bid("data:text/plain;base64,aGk=", "", "", "A", "", False))["summary"]
+    assert "of a PDF (application/pdf) or a .docx" in out
+    own = json.loads(app.check_bid(bid, "", "", "own", "{}", False))["summary"]
+    assert own.startswith("The profile has") or own.startswith("The profile could not be read")
+    assert fake_check == {}
+
+
+def test_the_page_has_one_api_endpoint_the_mcp_tool():
+    info = app.build().get_api_info()
+    assert list(info["named_endpoints"]) == ["/check_bid"]
+    params = [p["parameter_name"] for p in info["named_endpoints"]["/check_bid"]["parameters"]]
+    assert params == ["bid_form", "other_documents", "corrigendum", "company", "profile_json", "use_model"]
+
+
+def test_the_sweep_deletes_only_the_apps_old_folders(tmp_path, monkeypatch):
+    import os
+    import time
+    monkeypatch.setattr(app.tempfile, "tempdir", str(tmp_path))
+    for name, age in (("matrix-old", 4000), ("matrix-new", 10), ("profile-old", 4000), ("other-old", 4000)):
+        (tmp_path / name).mkdir()
+        t = time.time() - age
+        os.utime(tmp_path / name, (t, t))
+    assert app.sweep() == 2
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["matrix-new", "other-old"]
+
+
+def test_try_mcp_sends_data_urls_and_refuses_held_out_bids(tmp_path):
+    import json
+    import try_mcp
+    root = tmp_path / "documents"
+    (root / "GEM-2026-B-2").mkdir(parents=True)
+    (root / "sets.json").write_text(json.dumps({"development": [], "held_out": ["GEM/2026/B/2"]}), encoding="utf-8")
+    pdf = root / "GEM-2026-B-2" / "x.pdf"
+    pdf.write_bytes(b"%PDF-1.4")
+    assert try_mcp.data_url(str(pdf)) == "data:application/pdf;base64,JVBERi0xLjQ="
+    assert try_mcp.held_out(str(pdf), str(root)) is True
+    assert try_mcp.held_out(str(tmp_path / "GEM-2026-B-3" / "x.pdf"), str(root)) is False
+    assert try_mcp.tool_name(["tender_eligibility_checker_check_bid"]) == "tender_eligibility_checker_check_bid"
+    assert try_mcp.tool_name(["check_bid"]) == "check_bid" and try_mcp.tool_name(["other"]) == ""

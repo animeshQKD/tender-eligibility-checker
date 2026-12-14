@@ -59,6 +59,7 @@ VARIABLES = {                                     # public settings (not secret)
 
 KEY_PATTERNS = [r"(?<![A-Za-z0-9])hf_[A-Za-z0-9]{30,}", r"(?<![A-Za-z0-9])sk-[A-Za-z0-9_-]{20,}",
                 r"(?<![A-Za-z0-9])gsk_[A-Za-z0-9]{20,}", r"(?<![A-Za-z0-9])AIza[0-9A-Za-z_-]{30,}"]
+SPACE_HOST = "animeshqkd-tender-eligibility-checker.hf.space"     # the Space's own address (lower case)
 SHORT_DESCRIPTION = "Check a GeM services bid's eligibility against your company"   # at most 60 characters
 TAGS = ["tender", "procurement", "gem", "india", "eligibility", "compliance", "pdf", "excel", "agent"]
 
@@ -160,6 +161,11 @@ nine.{" The README on GitHub (linked below) gives the details and the limits." i
 
 **Companies.** Three invented companies are built in; your own profile can be uploaded as a workbook (an
 empty one can be downloaded here) or as JSON. Its problems are listed before any check.
+
+**For AI assistants (MCP).** This Space is also an MCP server, at
+https://{SPACE_HOST}/gradio_api/mcp/, with one tool, `check_bid` (listed as
+`tender_eligibility_checker_check_bid`): the same check as the page, for documents given as https links or
+base64 data: URLs. It returns the summary and the rows as JSON and keeps no file.
 
 **Your documents.** Your files are read for the check and deleted at once; the Excel result waits for your
 download and is deleted within two hours. Nothing is logged. With the language model, the text of the

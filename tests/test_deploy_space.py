@@ -43,6 +43,7 @@ def test_the_staged_folder_holds_only_the_whitelist(tmp_path, monkeypatch):
     assert meta["models"] == ["deepseek-ai/DeepSeek-V4-Flash-0731", "openai/gpt-oss-120b"]
     assert f'python_version: "{sys.version_info.major}.{sys.version_info.minor}"' in card
     assert "found 115 of the 176 criteria (65 %)" in card and "269 of 345" in card and "29 of the 36" in card
+    assert "https://animeshqkd-tender-eligibility-checker.hf.space/gradio_api/mcp/" in card and "`check_bid` (listed as\n`tender_eligibility_checker_check_bid`)" in card
     assert "Groq" not in card and "GitHub" not in card    # no GROQ_API_KEY and no --github given
     assert "The README on GitHub (linked below)" in D.readme("T", {}, "https://github.com/a/b")
     assert "Groq's free tier" in D.readme("T", {"GROQ_API_KEY": "x"})

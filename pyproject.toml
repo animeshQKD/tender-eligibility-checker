@@ -3,4 +3,5 @@ testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-p no:cacheprovider"
 # Gradio 5's own Dataframe passes a tuple it says Gradio 6 will refuse: not this project's code
-filterwarnings = ["ignore:Passing a tuple to 'row_count':DeprecationWarning"]
+filterwarnings = ["ignore:Passing a tuple to 'row_count':DeprecationWarning",
+                  "ignore:The 'show_api' parameter in event listeners:DeprecationWarning"]

@@ -79,6 +79,7 @@ d3f3114e6f064ad0c34d1c20c27298f5fbfdf09f (2026-12-03).
 | `measure.py`, `tests/test_measure.py` | new (Phase 6, 2026-12-12): the held-out bids run once (extraction with the model, the checks for the 3 companies) and scored against the frozen answers and verdicts, numbers only |
 | `deploy_space.py`, `tests/test_deploy_space.py` | new (Phase 7, 2026-12-12): the Space upload (a whitelist), its card and settings; adapted from project 4 |
 | `README.md`, `LICENSE` | new (Phase 7, 2026-12-12): the repository README with the measurement; AGPL-3.0 text |
+| `try_mcp.py` | new (2026-12-13): calls the MCP tool as an assistant would; refuses the held-out bids |
 | `form_criteria.py`, `text_criteria.py`, `survey_criteria.py` and their tests | new (Phase 2, 2026-12-08): the criteria from the bid form's fields and GeM's standard clauses; the survey of them |
 | `llm.py`, `check_llms.py`, `hf_models.py`, `tests/test_llm_offline.py` | copied 2026-12-08: unchanged but for leaving out project 4's per-user web session (llm.py) and its translation test |
 | `llm_criteria.py`, `tests/test_llm_criteria.py` | new (Phase 2, 2026-12-08): the buyer's own words read by the model, each row checked by code |
@@ -822,3 +823,27 @@ downloads.
   the app's files but the card) and made it public. Both open in a browser that is not logged in. The Hub
   offers Gradio 6.33.0: not taken, since the Space runs the Gradio (5.50.0) that the tests and the browser
   checks used.
+* 2026-12-13, the MCP tool (Phase 5's optional item, added after publication at Animesh's request). app.py
+  gains check_bid, served by Gradio's MCP server (launch(mcp_server=True) when the mcp package is there;
+  requirements now gradio[mcp]): the same run() as the page, documents as https links or base64 data: URLs,
+  answer in JSON. The page's own events are hidden from the API, so the tool is the only endpoint. Tried here
+  through an MCP client (mcp 1.10.1, the version Gradio 5.50 pins; the workspace's mcp 2.3 made Gradio fail
+  with "'Server' object has no attribute 'call_tool'"): KV bid form, Company B: No-bid, 7 rows as on the page;
+  Company C given as JSON: No-bid, rows 1, 3, 4 not met. Two faults found on the way:
+  - With gr.File inputs, Gradio's MCP server saved a base64 file into its cache and handed the app a copy:
+    the app deleted the copy, the first stayed (until the cache sweep). Now the tool takes text: the app
+    decodes or downloads (Gradio's ssrf_protected_download) into its own folder and deletes the folder.
+  - Published since 2026-12-12: the Excel file the page writes stayed in /tmp/matrix-* until the Space
+    restarted, since Gradio deletes only its own cache copy; the card's "deleted within two hours" was not
+    true of that first copy (it is not served to anyone). Now sweep() deletes the app's own folders over an
+    hour old, every 30 minutes and at each check. Corrected on the Space with this deployment.
+  Not measured: the tool runs the measured code; its handling of documents was tried on one development bid.
+* 2026-12-14: the first call to the Space's tool failed: on a Space, Gradio puts the Space's name in front of
+  each tool's name (tender_eligibility_checker_check_bid), and try_mcp.py asked for check_bid (the Space's log:
+  "Tool 'check_bid' not listed"). On Animesh's computer the name is check_bid, and the call there gave the
+  page's 7 rows. Fixed: try_mcp.py takes the tool whose name ends in check_bid; the card and README give both
+  names. Gradio's three "show_api becomes api_visibility in Gradio 6" warnings, printed at every start, are
+  silenced in build(): the app stays on Gradio 5.50.
+* 2026-12-14: redeployed; the Space's tool answered try_mcp.py ("Tools: tender_eligibility_checker_check_bid";
+  KV bid form, Company B, no model: No-bid, the page's 7 rows). Its logs: start-up and the MCP server only,
+  no warning, and no line for the call.

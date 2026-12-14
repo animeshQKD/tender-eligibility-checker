@@ -44,6 +44,25 @@ compliance matrix.
   app's cache for your download and is deleted within two hours. Nothing is logged. With the language model,
   the text of the buyer's documents is sent to the model provider (Hugging Face Inference Providers).
 
+## Use it from an AI assistant (MCP)
+
+The Space is also an MCP server: `https://animeshqkd-tender-eligibility-checker.hf.space/gradio_api/mcp/`
+(streamable HTTP). It has one tool, `check_bid` (on the Space Gradio lists it with the Space's name in front:
+`tender_eligibility_checker_check_bid`), with the arguments `bid_form` (an https link or a base64
+`data:application/pdf` URL), `other_documents` (such links or URLs, separated by spaces, or empty),
+`corrigendum`, `company` (`A`, `B`, `C`, or `own` with `profile_json`, a profile in the form of
+`profiles/company_a.json`) and `use_model`. It returns JSON: the summary, the rows (as on the page) and the
+notes. The documents are downloaded into a temporary folder that is deleted when the check ends, and no
+Excel file is kept. `try_mcp.py` calls the tool as an assistant would:
+
+```
+python try_mcp.py --url https://animeshqkd-tender-eligibility-checker.hf.space/gradio_api/mcp/ --bid GeM-Bidding-NNN.pdf --company B
+```
+
+The tool was added on 2026-12-13, after the measurement. It runs the same code as the page (`app.run`, then
+`pipeline.check`), so the measurement covers its verdicts; its own handling of the documents was tried on one
+development bid, on the author's computer and on the Space.
+
 ## What it does not do, and where it can be wrong
 
 * **GeM services bids only.** Goods bids, other portals and works tenders are not handled.
@@ -96,9 +115,9 @@ What these numbers do not show:
 Python 3.11 (developed in a conda environment; any virtual environment works):
 
 ```
-pip install -r requirements-dev.txt
-python -m pytest -q                 # 472 tests; they need no keys and no network
-python app.py                       # then open http://127.0.0.1:7860
+pip install -r requirements-dev.txt     # gradio[mcp]: the page and the MCP tool
+python -m pytest -q                 # 478 tests; they need no keys and no network
+python app.py                       # then open http://127.0.0.1:7860 (MCP: /gradio_api/mcp/)
 ```
 
 For the language model, put `HF_TOKEN=...` (a Hugging Face token with Inference Providers access) and
@@ -108,11 +127,11 @@ GeM's standard clauses, and says so. For OCR, `python fetch_ocr_data.py` downloa
 
 Command-line tools (each one that reads a bid refuses the held-out bids, which only `measure.py` reads):
 `company_profile.py` (profile workbook and JSON), `pipeline.py` (one bid, one profile, an Excel file),
-`survey_criteria.py` and `score.py` (extraction on the development bids, scored).
+`survey_criteria.py` and `score.py` (extraction on the development bids, scored), `try_mcp.py` (the MCP tool).
 
 ## How it was built
 
-Written by Claude (Anthropic's AI assistant) with Dr. Animesh Sinha Roy, who set the rules, ran every test,
+Written by Dr. Animesh Sinha Roy, who set the rules, ran every test,
 model run and measurement on his own computer, checked the screens, and published it. `DECISIONS.md` is the
 full record, with dates: every decision, every run and its numbers, and every error found and fixed.
 
